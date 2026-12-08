@@ -76,7 +76,7 @@ public sealed class Plink
 
         string args = $"/k \"\"{AppSettings.Plink}\" -T {host}\"";
 
-        using IProcess process = _executable.Start(args, createWindow: true, redirectInput: false, redirectOutput: false, outputEncoding: null);
+        using IProcess process = _executable.Start(args, createWindow: true, redirectInput: false, outputEncoding: null);
         return await process.WaitForExitAsync() == 0;
     }
 

@@ -18,7 +18,6 @@ public class OsShellUtilTests
             Arg.Any<ArgumentString>(),
             Arg.Any<bool>(),
             Arg.Any<bool>(),
-            Arg.Any<bool>(),
             Arg.Any<Encoding?>(),
             Arg.Any<bool>(),
             Arg.Any<bool>(),
@@ -44,7 +43,6 @@ public class OsShellUtilTests
             Arg.Is<ArgumentString>(a => a.Length == 0),
             createWindow: false,
             redirectInput: false,
-            redirectOutput: false,
             outputEncoding: null,
             useShellExecute: true,
             throwOnErrorExit: false,
@@ -57,7 +55,6 @@ public class OsShellUtilTests
         int callCount = 0;
         _executable.Start(
             Arg.Any<ArgumentString>(),
-            Arg.Any<bool>(),
             Arg.Any<bool>(),
             Arg.Any<bool>(),
             Arg.Any<Encoding?>(),
@@ -81,7 +78,6 @@ public class OsShellUtilTests
             Arg.Any<ArgumentString>(),
             Arg.Any<bool>(),
             Arg.Any<bool>(),
-            Arg.Any<bool>(),
             Arg.Any<Encoding?>(),
             Arg.Any<bool>(),
             Arg.Any<bool>(),
@@ -97,7 +93,6 @@ public class OsShellUtilTests
             Arg.Is<ArgumentString>(a => ((string)a) == "shell32.dll,OpenAs_RunDLL test.txt"),
             createWindow: false,
             redirectInput: false,
-            redirectOutput: true,
             Arg.Is<Encoding>(e => e == Encoding.UTF8),
             useShellExecute: false,
             throwOnErrorExit: true,
@@ -111,7 +106,6 @@ public class OsShellUtilTests
 
         _executable.Received(1).Start(
             Arg.Is<ArgumentString>(a => ((string)a) == @"/select, ""C:\some\file.txt"""),
-            Arg.Any<bool>(),
             Arg.Any<bool>(),
             Arg.Any<bool>(),
             Arg.Any<Encoding?>(),
@@ -129,7 +123,6 @@ public class OsShellUtilTests
             Arg.Is<ArgumentString>(a => ((string)a) == @"""C:\some\folder"""),
             Arg.Any<bool>(),
             Arg.Any<bool>(),
-            Arg.Any<bool>(),
             Arg.Any<Encoding?>(),
             Arg.Any<bool>(),
             Arg.Any<bool>(),
@@ -143,7 +136,6 @@ public class OsShellUtilTests
 
         _executable.Received(1).Start(
             Arg.Is<ArgumentString>(a => ((string)a) == @"/select, ""C:\some\file.txt"""),
-            Arg.Any<bool>(),
             Arg.Any<bool>(),
             Arg.Any<bool>(),
             Arg.Any<Encoding?>(),
@@ -161,7 +153,6 @@ public class OsShellUtilTests
             Arg.Is<ArgumentString>(a => a.Length == 0),
             createWindow: false,
             redirectInput: false,
-            redirectOutput: false,
             outputEncoding: null,
             useShellExecute: true,
             throwOnErrorExit: false,
@@ -177,7 +168,6 @@ public class OsShellUtilTests
 
         _executable.DidNotReceive().Start(
             Arg.Any<ArgumentString>(),
-            Arg.Any<bool>(),
             Arg.Any<bool>(),
             Arg.Any<bool>(),
             Arg.Any<Encoding?>(),

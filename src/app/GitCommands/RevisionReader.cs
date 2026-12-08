@@ -209,7 +209,7 @@ public sealed class RevisionReader
 #if DEBUG
             Debug.WriteLine($"git {arguments}");
 #endif
-            using IProcess process = _module.GitCommandRunner.RunDetached(cancellationToken, arguments, redirectOutput: true, outputEncoding: null, throwOnErrorExit: false);
+            using IProcess process = _module.GitCommandRunner.RunDetached(cancellationToken, arguments, outputEncoding: null, throwOnErrorExit: false);
 
             // StandardError.CopyToAsync - done by the IProcess instance - may become unresponsive if lengthy StandardOutput is not consumed in parallel. So, buffer the StandardOutput.
             using MemoryStream standardOutputBuffer = new();
@@ -265,7 +265,7 @@ public sealed class RevisionReader
     {
         List<GitRevision> revisions = [];
 
-        using IProcess process = _module.GitCommandRunner.RunDetached(cancellationToken, arguments, redirectOutput: true, outputEncoding: GitModule.LosslessEncoding);
+        using IProcess process = _module.GitCommandRunner.RunDetached(cancellationToken, arguments, outputEncoding: GitModule.LosslessEncoding);
         foreach (ReadOnlyMemory<byte> chunk in process.StandardOutput.BaseStream.SplitLogOutput())
         {
             cancellationToken.ThrowIfCancellationRequested();
@@ -308,7 +308,7 @@ public sealed class RevisionReader
 #if DEBUG
         Debug.WriteLine($"git {arguments}");
 #endif
-        using IProcess process = _module.GitCommandRunner.RunDetached(cancellationToken, arguments, redirectOutput: true, outputEncoding: GitModule.LosslessEncoding);
+        using IProcess process = _module.GitCommandRunner.RunDetached(cancellationToken, arguments, outputEncoding: GitModule.LosslessEncoding);
         cancellationToken.ThrowIfCancellationRequested();
 
         // Initial buffer to give very quick feedback to user

@@ -72,7 +72,6 @@ public sealed class MockExecutable : IExecutable
         ArgumentString arguments,
         bool createWindow,
         bool redirectInput,
-        bool redirectOutput,
         Encoding? outputEncoding,
         bool useShellExecute = false,
         bool throwOnErrorExit = true,

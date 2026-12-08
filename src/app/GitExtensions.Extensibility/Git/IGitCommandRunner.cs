@@ -13,7 +13,6 @@ public interface IGitCommandRunner
         ArgumentString arguments = default,
         bool createWindow = false,
         bool redirectInput = false,
-        bool redirectOutput = false,
         Encoding? outputEncoding = null,
         bool throwOnErrorExit = true);
 
@@ -25,6 +24,5 @@ public interface IGitCommandRunner
         ArgumentString arguments = default,
         bool createWindow = false,
         bool redirectInput = false,
-        bool redirectOutput = false,
         Encoding? outputEncoding = null);
 }

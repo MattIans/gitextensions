@@ -33,7 +33,7 @@ public static class OsShellUtil
     public static void OpenAs(string filePath)
     {
         // filePath must not be quoted
-        _ = CreateExecutable("rundll32.exe").Start("shell32.dll,OpenAs_RunDLL " + filePath, redirectOutput: true, outputEncoding: System.Text.Encoding.UTF8);
+        _ = CreateExecutable("rundll32.exe").Start("shell32.dll,OpenAs_RunDLL " + filePath, outputEncoding: System.Text.Encoding.UTF8);
     }
 
     /// <summary>

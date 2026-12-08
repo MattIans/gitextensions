@@ -369,7 +369,6 @@ partial class GitModuleTests
             ArgumentString arguments = default,
             bool createWindow = false,
             bool redirectInput = false,
-            bool redirectOutput = false,
             Encoding? outputEncoding = null,
             bool useShellExecute = false,
             bool throwOnErrorExit = true,
@@ -377,7 +376,7 @@ partial class GitModuleTests
         {
             onStart(arguments.ToString());
 
-            return executable.Start(arguments, createWindow, redirectInput, redirectOutput, outputEncoding, useShellExecute, throwOnErrorExit, cancellationToken);
+            return executable.Start(arguments, createWindow, redirectInput, outputEncoding, useShellExecute, throwOnErrorExit, cancellationToken);
         }
     }
 }

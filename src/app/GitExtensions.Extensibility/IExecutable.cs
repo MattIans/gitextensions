@@ -33,9 +33,8 @@ public interface IExecutable
     /// <param name="arguments">Any command line arguments to be passed to the executable when it is started.</param>
     /// <param name="createWindow">Whether to create a window for the process or not.</param>
     /// <param name="redirectInput">Whether the standard input stream of the process will be written to.</param>
-    /// <param name="redirectOutput">Whether the standard output stream of the process will be read from.</param>
     /// <param name="outputEncoding">The <see cref="Encoding"/> to use when interpreting standard output and standard
-    /// error, or <see langword="null"/> if <paramref name="redirectOutput"/> is <see langword="false"/>.</param>
+    /// error.</param>
     /// <param name="useShellExecute">The value for the <see cref="System.Diagnostics.ProcessStartInfo.UseShellExecute"/> flag.</param>
     /// <param name="throwOnErrorExit">A flag configuring whether to throw an exception if the exit code is not 0.</param>
     /// <returns>The started process.</returns>
@@ -43,7 +42,6 @@ public interface IExecutable
     IProcess Start(ArgumentString arguments = default,
                    bool createWindow = false,
                    bool redirectInput = false,
-                   bool redirectOutput = false,
                    Encoding? outputEncoding = null,
                    bool useShellExecute = false,
                    bool throwOnErrorExit = true,

@@ -105,7 +105,6 @@ public static partial class ExecutableExtensions
             arguments,
             createWindow: false,
             redirectInput: input is not null,
-            redirectOutput: true,
             outputEncoding,
             throwOnErrorExit: true);
         if (input is not null)
@@ -303,7 +302,7 @@ public static partial class ExecutableExtensions
 
         cancellationToken.ThrowIfCancellationRequested();
 
-        using IProcess process = executable.Start(arguments, createWindow: false, redirectInput: writeInput is not null, redirectOutput: true, outputEncoding, throwOnErrorExit: throwOnErrorExit, cancellationToken: cancellationToken);
+        using IProcess process = executable.Start(arguments, createWindow: false, redirectInput: writeInput is not null, outputEncoding, throwOnErrorExit: throwOnErrorExit, cancellationToken: cancellationToken);
         using MemoryStream outputBuffer = new();
         Task outputTask = process.StandardOutput.BaseStream.CopyToAsync(outputBuffer, cancellationToken);
 

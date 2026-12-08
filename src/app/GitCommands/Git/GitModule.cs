@@ -1705,7 +1705,7 @@ public sealed partial class GitModule : IGitModule
 
     public string ApplyPatch(string dir, ArgumentString arguments)
     {
-        using IProcess process = GitExecutable.Start(arguments, createWindow: false, redirectInput: true, redirectOutput: true, SystemEncoding);
+        using IProcess process = GitExecutable.Start(arguments, createWindow: false, redirectInput: true, SystemEncoding);
         string[] files = Directory.GetFiles(dir);
 
         if (files.Length == 0)

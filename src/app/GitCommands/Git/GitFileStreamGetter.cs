@@ -39,7 +39,7 @@ internal static class GitFileStreamGetter
                 "blob",
                 blob
         };
-        using IProcess process = gitCommandRunner.RunDetached(CancellationToken.None, args, redirectOutput: true);
+        using IProcess process = gitCommandRunner.RunDetached(CancellationToken.None, args);
 
         MemoryStream stream = new();
         await process.StandardOutput.BaseStream.CopyToAsync(stream, cancellationToken);
@@ -52,7 +52,7 @@ internal static class GitFileStreamGetter
         try
         {
             GitArgumentBuilder args = new("lfs") { "smudge" };
-            using IProcess process = gitCommandRunner.RunDetached(CancellationToken.None, args, redirectInput: true, redirectOutput: true, throwOnErrorExit: false);
+            using IProcess process = gitCommandRunner.RunDetached(CancellationToken.None, args, redirectInput: true, throwOnErrorExit: false);
 
             await lfsPointerStream.CopyToAsync(process.StandardInput.BaseStream, cancellationToken);
             process.StandardInput.Close();

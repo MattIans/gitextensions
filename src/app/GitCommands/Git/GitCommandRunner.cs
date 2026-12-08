@@ -21,28 +21,26 @@ public sealed class GitCommandRunner : IGitCommandRunner
         ArgumentString arguments = default,
         bool createWindow = false,
         bool redirectInput = false,
-        bool redirectOutput = false,
         Encoding? outputEncoding = null,
         bool throwOnErrorExit = true)
     {
-        if (outputEncoding is null && redirectOutput)
+        if (outputEncoding is null)
         {
             outputEncoding = _defaultEncoding();
         }
 
-        return _gitExecutable.Start(arguments, createWindow, redirectInput, redirectOutput, outputEncoding, useShellExecute: false, throwOnErrorExit, cancellationToken);
+        return _gitExecutable.Start(arguments, createWindow, redirectInput, outputEncoding, useShellExecute: false, throwOnErrorExit, cancellationToken);
     }
 
     public void RunDetached(
         ArgumentString arguments = default,
         bool createWindow = false,
         bool redirectInput = false,
-        bool redirectOutput = false,
         Encoding? outputEncoding = null)
     {
         ThreadHelper.FileAndForget(async () =>
             {
-                using IProcess process = RunDetached(CancellationToken.None, arguments, createWindow, redirectInput, redirectOutput, outputEncoding);
+                using IProcess process = RunDetached(CancellationToken.None, arguments, createWindow, redirectInput, outputEncoding);
                 await process.WaitForExitAsync();
             });
     }

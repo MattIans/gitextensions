@@ -47,7 +47,6 @@ public sealed class Executable : IExecutable
     public IProcess Start(ArgumentString arguments = default,
                           bool createWindow = false,
                           bool redirectInput = false,
-                          bool redirectOutput = false,
                           Encoding? outputEncoding = null,
                           bool useShellExecute = false,
                           bool throwOnErrorExit = true,
@@ -60,7 +59,7 @@ public sealed class Executable : IExecutable
 
         string fileName = _fileNameProvider();
 
-        return new ProcessWrapper(fileName, PrefixArguments, args, _workingDir, createWindow, redirectInput, redirectOutput, outputEncoding, useShellExecute, throwOnErrorExit, cancellationToken);
+        return new ProcessWrapper(fileName, PrefixArguments, args, _workingDir, createWindow, redirectInput, outputEncoding, useShellExecute, throwOnErrorExit, cancellationToken);
     }
 
     #region ProcessWrapper
@@ -81,7 +80,6 @@ public sealed class Executable : IExecutable
         private readonly ProcessOperation _logOperation;
         private readonly Process _process;
         private readonly bool _redirectInput;
-        private readonly bool _redirectOutput;
         private readonly Lock _lock = new();
         private readonly bool _throwOnErrorExit;
 
@@ -95,15 +93,12 @@ public sealed class Executable : IExecutable
                               string workDir,
                               bool createWindow,
                               bool redirectInput,
-                              bool redirectOutput,
                               Encoding? outputEncoding,
                               bool useShellExecute,
                               bool throwOnErrorExit,
                               CancellationToken cancellationToken)
         {
-            DebugHelpers.Assert(redirectOutput == (outputEncoding is not null), "redirectOutput == (outputEncoding is not null)");
             _redirectInput = redirectInput;
-            _redirectOutput = redirectOutput;
             _throwOnErrorExit = throwOnErrorExit;
             _cancellationToken = cancellationToken;
 
@@ -113,7 +108,7 @@ public sealed class Executable : IExecutable
                 _errorEncoding ??= Encoding.Default;
             }
 
-            if (throwOnErrorExit || redirectOutput)
+            if (throwOnErrorExit || outputEncoding is not null)
             {
                 _errorOutputStream = new MemoryStream();
             }
@@ -128,7 +123,7 @@ public sealed class Executable : IExecutable
                     ErrorDialog = false,
                     CreateNoWindow = !createWindow,
                     RedirectStandardInput = redirectInput,
-                    RedirectStandardOutput = redirectOutput,
+                    RedirectStandardOutput = outputEncoding is not null,
                     RedirectStandardError = _errorOutputStream is not null,
                     StandardOutputEncoding = outputEncoding,
                     StandardErrorEncoding = _errorEncoding,
@@ -267,7 +262,7 @@ public sealed class Executable : IExecutable
         {
             get
             {
-                if (!_redirectOutput)
+                if (!_process.StartInfo.RedirectStandardOutput)
                 {
                     throw new InvalidOperationException("Process was not created with redirected output.");
                 }
